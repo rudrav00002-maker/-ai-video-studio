@@ -1,0 +1,14 @@
+ai-video-studio/
+│
+├── api/
+│   ├── generate.js
+│   └── status.js
+│
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+│
+├── .env.example
+├── .gitignore
+└── vercel.json
