@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pragun AI Studio - Video Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">✦ PRAGUN <span>AI STUDIO</span></div>
+    <div class="status"><span></span> AI Studio</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">AI CREATIVE STUDIO</p>
+      <h1>Turn your ideas into <span>videos.</span></h1>
+      <p class="subtitle">
+        Describe your imagination. Let AI bring it to life.
+      </p>
+    </section>
+
+    <section class="studio">
+
+      <div class="panel">
+        <label for="prompt">Describe your video</label>
+
+        <textarea
+          id="prompt"
+          maxlength="2000"
+          placeholder="A cinematic view of a futuristic city at sunset, flying cars, realistic lighting..."
+        ></textarea>
+
+        <div class="counter">
+          <span>Be descriptive for better results</span>
+          <span id="count">0/2000</span>
+        </div>
+
+        <div class="settings">
+          <div class="setting">
+            <label for="ratio">Aspect Ratio</label>
+            <select id="ratio">
+              <option value="16:9">Landscape (16:9)</option>
+              <option value="9:16">Portrait (9:16)</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <label for="duration">Duration</label>
+            <select id="duration">
+              <option value="5">5 seconds</option>
+              <option value="10">10 seconds</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="generateBtn" onclick="generateVideo()">
+          ✦ Generate Video
+        </button>
+
+        <div id="message" role="status" aria-live="polite"></div>
+
+        <div id="progressArea" class="progress-area" hidden>
+          <div class="progress-info">
+            <span id="progressText">Creating your video...</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar"></div>
+          </div>
+          <p class="small">Please wait while the request is processed.</p>
+        </div>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-heading">
+          <h2>Your video</h2>
+          <span class="preview-tag">PREVIEW</span>
+        </div>
+
+        <div id="placeholder" class="placeholder">
+          <div class="play-icon">▶</div>
+          <h3>Your creation starts here</h3>
+          <p>Your generated video will appear here.</p>
+        </div>
+
+        <video id="videoPlayer" controls playsinline hidden></video>
+
+        <a id="downloadBtn" class="download-btn" hidden
+           href="#" download="pragun-ai-video.mp4">
+          ↓ Download Video
+        </a>
+      </div>
+
+    </section>
+
+    <footer>
+      <p>PRAGUN AI STUDIO © 2026 · Made for creators</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
